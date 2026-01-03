@@ -872,6 +872,7 @@ class IntelliJPlatformDependenciesHelper(
             val arch = System.getProperty("os.arch").takeIf { it == "aarch64" }
             when {
                 isLinux -> ArtifactType.TAR_GZ to arch
+                isUnix -> ArtifactType.TAR_GZ to arch
                 isWindows -> ArtifactType.ZIP to when {
                     arch == null -> "jbr.win"
                     else -> "$arch.jbr.win"
@@ -937,6 +938,7 @@ class IntelliJPlatformDependenciesHelper(
             when {
                 isWindows -> ArtifactType.ZIP to "win"
                 isLinux -> ArtifactType.TAR_GZ to arch
+                isUnix -> ArtifactType.TAR_GZ to arch
                 isMacOsX -> ArtifactType.DMG to arch
                 else -> throw GradleException("Unsupported operating system: $name")
             }
@@ -1549,6 +1551,7 @@ class IntelliJPlatformDependenciesHelper(
                 isWindows -> "windows"
                 isMacOsX -> "osx"
                 isLinux -> "linux"
+                isUnix -> "linux"
                 else -> throw GradleException("Unsupported operating system: $name")
             }
         }

@@ -47,6 +47,7 @@ abstract class AndroidStudioDownloadLinkValueSource : ValueSource<String, Parame
             when {
                 isMacOsX -> "mac"
                 isLinux -> "linux"
+                isUnix -> "linux"
                 isWindows -> "windows"
                 else -> throw GradleException("Failed to obtain platform OS for: $this")
             }
